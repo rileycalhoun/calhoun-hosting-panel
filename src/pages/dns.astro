@@ -1,0 +1,38 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="DNS" active="dns" description="Point your domain at CalhounHosting once. We manage DNS in Cloudflare after that.">
+  <div class="eyebrow">Control Panel</div>
+  <h1>Point your domain once. We handle the rest.</h1>
+  <p class="sub">At signup you change your nameservers at your registrar. After that we manage DNS in Cloudflare. When you add a site, mailbox, or form, we add the records for you.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Your nameservers</h3>
+      <p style="font-size: 13.5px; color: var(--muted); margin: 4px 0 10px;">Set these at your registrar. You only do this once.</p>
+      <div><span class="ns">ns1.calhounhosting.com</span></div>
+      <div><span class="ns">ns2.calhounhosting.com</span></div>
+      <p class="hint">Not sure where your registrar is? Check your domain receipt, or ask support and we will walk you through it.</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
+        <span class="pill">✓ DNSSEC on</span><span class="pill">✓ DDoS protection</span><span class="pill">✓ Automatic SSL</span><span class="pill gray">Powered by Cloudflare</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>DNS for mayasbakery.com</h3>
+      <div class="row"><span><span class="mono">A&nbsp;&nbsp;&nbsp;mayasbakery.com</span> <span style="color: var(--muted);">→ your site</span></span><span class="pill">Managed</span></div>
+      <div class="row"><span><span class="mono">A&nbsp;&nbsp;&nbsp;shop.mayasbakery.com</span> <span style="color: var(--muted);">→ your shop</span></span><span class="pill">Managed</span></div>
+      <div class="row"><span><span class="mono">MX&nbsp;&nbsp;mayasbakery.com</span> <span style="color: var(--muted);">→ your mailboxes</span></span><span class="pill">Managed</span></div>
+      <div class="row"><span><span class="mono">TXT&nbsp;mayasbakery.com</span> <span style="color: var(--muted);">→ SPF / DKIM, so your mail is trusted</span></span><span class="pill">Managed</span></div>
+      <p class="hint">Maya changed her nameservers once when she signed up. We have added every record since then for her site, email, and shop.</p>
+    </div>
+  </div>
+
+  <div class="card stack">
+    <h3>How it works</h3>
+    <div class="row"><span><b>1 · At signup</b><br /><span style="color: var(--muted); font-size: 12.5px;">Set your nameservers to ns1 and ns2 at your registrar.</span></span><span class="pill">Once</span></div>
+    <div class="row"><span><b>2 · We take over</b><br /><span style="color: var(--muted); font-size: 12.5px;">We move your DNS to Cloudflare and create the records for your site, email, and SSL.</span></span><span class="pill">Automatic</span></div>
+    <div class="row"><span><b>3 · After that</b><br /><span style="color: var(--muted); font-size: 12.5px;">When you add a shop, mailbox, or form, we add the records. You do not need to log into your registrar again.</span></span><span class="pill">Automatic</span></div>
+    <p class="hint">That is why email works for builder sites. We add the MX records when the site is created, so forms and notifications can send mail.</p>
+  </div>
+</Layout>
