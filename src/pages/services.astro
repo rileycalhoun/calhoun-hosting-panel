@@ -1,0 +1,64 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const services = [
+  { name: "mayasbakery.com", detail: "WordPress · Live", status: "Online", href: "/panel", action: "Open panel" },
+  { name: "shop.mayasbakery.com", detail: "WooCommerce · Live", status: "Online", href: "/panel", action: "Open panel" },
+  { name: "api.mayasbakery.com", detail: "Node.js project · Live", status: "Online", href: "/deploy", action: "Open deploy" },
+  { name: "staging.mayasbakery.com", detail: "Staging site · Ready", status: "Ready", href: "/panel", action: "Open panel" },
+  { name: "Email — 6 mailboxes", detail: "orders@, hello@, maya@ + 3 more", status: "Active", href: "/panel", action: "Manage email" },
+  { name: "DNS — mayasbakery.com", detail: "Pointed to CalhounHosting, managed in Cloudflare", status: "Set up", href: "/dns", action: "DNS settings" },
+  { name: "Backups", detail: "Nightly, 7 kept · Last backup last night, 2:14 AM", status: "Nightly", href: "/panel", action: "View backups" },
+];
+---
+
+<Layout title="Services" active="services" description="All of Maya's Bakery services: sites, email, DNS, and backups.">
+  <div class="eyebrow">Client Area</div>
+  <h1>My services</h1>
+  <p class="sub">Every site, mailbox, and backup on the Growth plan. Search to find one fast.</p>
+
+  <div class="searchbox">
+    <span class="mag" aria-hidden="true">⌕</span>
+    <input id="service-search" type="search" placeholder="Search services…" aria-label="Search services" autocomplete="off" />
+  </div>
+
+  <div class="card">
+    <h3>Services</h3>
+    <div id="service-list">
+      {services.map((s) => (
+        <div class="row service-row" data-search={`${s.name} ${s.detail} ${s.status}`.toLowerCase()}>
+          <span>
+            <b>{s.name}</b><br />
+            <span style="color: var(--muted); font-size: 12.5px;">{s.detail}</span>
+          </span>
+          <span style="display: flex; gap: 6px; align-items: center;">
+            <span class="pill">● {s.status}</span>
+            <a class="btn secondary small" href={s.href}>{s.action}</a>
+          </span>
+        </div>
+      ))}
+    </div>
+    <p id="service-empty" class="empty-state hidden">No services match that search.</p>
+  </div>
+
+  <script>
+    // Debounced client-side search (~200ms). Filters the service list, no backend.
+    var input = document.getElementById("service-search");
+    var rows = Array.prototype.slice.call(document.querySelectorAll(".service-row"));
+    var empty = document.getElementById("service-empty");
+    var timer = null;
+    input.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+        rows.forEach(function (row) {
+          var match = !q || row.dataset.search.indexOf(q) !== -1;
+          row.classList.toggle("hidden", !match);
+          if (match) shown++;
+        });
+        empty.classList.toggle("hidden", shown > 0);
+      }, 200);
+    });
+  </script>
+</Layout>
