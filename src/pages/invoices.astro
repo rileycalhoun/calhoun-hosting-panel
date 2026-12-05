@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const invoices = [
+  { date: "Dec 12, 2026", item: "Growth plan — monthly", amount: "$10.00", status: "Due", upcoming: true },
+  { date: "Dec 12, 2026", item: "Domain renewal — mayasbakery.com (1 yr)", amount: "$14.99", status: "Due", upcoming: true },
+  { date: "Nov 12, 2026", item: "Growth plan — monthly", amount: "$10.00", status: "Paid" },
+  { date: "Oct 12, 2026", item: "Growth plan — monthly", amount: "$10.00", status: "Paid" },
+  { date: "Sep 12, 2026", item: "Growth plan — monthly", amount: "$10.00", status: "Paid" },
+  { date: "Aug 12, 2026", item: "Growth plan — monthly", amount: "$10.00", status: "Paid" },
+];
+---
+
+<Layout title="Invoices" active="invoices" description="Maya's Bakery invoices and billing history.">
+  <div class="eyebrow">Client Area</div>
+  <h1>Invoices</h1>
+  <p class="sub">What you owe, what you paid, and when. $10 a month, no renewal increase, no prepay.</p>
+
+  <div class="grid3">
+    <div class="card">
+      <h3>Your plan</h3>
+      <div class="big">Growth <span style="font-size: 14px; color: var(--muted); font-weight: 600;">$10/mo</span></div>
+      <p style="font-size: 13px; color: var(--muted); margin: 4px 0 10px;">Renews Dec 12 · Card ending 4242</p>
+      <button class="btn secondary small" type="button">Manage plan</button>
+      <button class="btn small" type="button">Upgrade to Pro</button>
+    </div>
+    <div class="card">
+      <h3>Next invoice</h3>
+      <div class="big">$10.00</div>
+      <p style="font-size: 13px; color: var(--muted); margin: 4px 0 0;">Due Dec 12, 2026<br />Growth plan, charged to card ending 4242</p>
+    </div>
+    <div class="card">
+      <h3>Plans</h3>
+      <p style="font-size: 13.5px; margin: 4px 0;">Starter <b>$5/mo</b> · 5 sites, 25 GB<br />Growth <b>$10/mo</b> · 10 sites, 50 GB<br />Pro <b>$15/mo</b> · unlimited sites, 100 GB</p>
+      <p style="font-size: 12.5px; color: var(--muted); margin: 0;">Email and nightly backups on every plan.</p>
+    </div>
+  </div>
+
+  <div class="card stack">
+    <h3>Invoice history</h3>
+    <table>
+      <tr><th>Date</th><th>Item</th><th>Amount</th><th>Status</th></tr>
+      {invoices.map((inv) => (
+        <tr>
+          <td>{inv.date}</td>
+          <td>{inv.item}</td>
+          <td>{inv.amount}</td>
+          <td><span class={inv.upcoming ? "pill amber" : "pill"}>{inv.status}</span></td>
+        </tr>
+      ))}
+    </table>
+    <p class="hint">Questions about a charge? <a href="/support">Open a support ticket</a> and a real person in Fresno will answer.</p>
+  </div>
+</Layout>
