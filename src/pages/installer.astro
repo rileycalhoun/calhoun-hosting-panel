@@ -1,0 +1,235 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const apps = [
+  { name: "WordPress", color: "#21759b", letter: "W", blurb: "Blogs, business sites, and portfolios. What most customers ask for.", tag: "Most popular", featured: true },
+  { name: "WooCommerce", color: "#7f54b3", letter: "W", blurb: "WordPress with an online store, set up for selling." },
+  { name: "Ghost", color: "#15171a", letter: "G", blurb: "Publishing and newsletters." },
+  { name: "Nextcloud", color: "#0082c9", letter: "N", blurb: "Private file sharing for a small team." },
+  { name: "Contact Form", color: "#2e5e4e", letter: "✉", blurb: "Messages go to your mailbox. Email is set up for you.", tag: "Common request" },
+  { name: "Photo Gallery", color: "#b5541f", letter: "▦", blurb: "For menus, cakes, job sites, and portfolios." },
+  { name: "Booking", color: "#3b6ea5", letter: "▤", blurb: "Customers book online. Confirmations are emailed automatically." },
+  { name: "Menu & Ordering", color: "#8a6d1f", letter: "≡", blurb: "Menu with order-ahead pickup for cafes and bakeries." },
+];
+---
+
+<Layout title="App Installer" active="installer" description="Install WordPress, WooCommerce, Ghost, and more in about a minute.">
+  <div class="eyebrow">Control Panel</div>
+  <h1>Install an app</h1>
+  <p class="sub">Pick an app and answer a few questions. We set up the database, files, SSL, first backup, and email. Most installs take under a minute.</p>
+  <p class="demo-note">Front-end demo. The wizard below runs entirely in your browser and installs nothing. No live backend yet.</p>
+
+  <div id="catalog">
+    <div class="searchbox">
+      <span class="mag" aria-hidden="true">⌕</span>
+      <input id="app-search" type="search" placeholder="Search apps…" aria-label="Search apps" autocomplete="off" />
+    </div>
+    <div class="apps" role="list">
+      {apps.map((app) => (
+        <button class={app.featured ? "app sel" : "app"} data-app={app.name} data-search={`${app.name} ${app.blurb}`.toLowerCase()} type="button">
+          <span class="app-icon" style={`background: ${app.color};`}>{app.letter}</span>
+          <b>{app.name}</b>
+          <span>{app.blurb}</span>
+          {app.tag && <span class="pill" style="margin-top: 8px;">{app.tag}</span>}
+        </button>
+      ))}
+    </div>
+    <p id="app-empty" class="empty-state hidden">No apps match that search.</p>
+    <div style="display: flex; gap: 10px; align-items: center; margin-top: 18px; flex-wrap: wrap;">
+      <button class="btn" id="start-install" type="button">Install <span id="start-app-name">WordPress</span> →</button>
+      <span style="font-size: 13px; color: var(--muted);">Free on every plan. You can uninstall, clone, or stage it later.</span>
+    </div>
+  </div>
+
+  <div id="wizard" class="hidden">
+    <div class="steps">
+      <span class="step-dot on" data-sdot="1"><i>1</i> Where</span><span style="color: var(--muted);">—</span>
+      <span class="step-dot" data-sdot="2"><i>2</i> Site details</span><span style="color: var(--muted);">—</span>
+      <span class="step-dot" data-sdot="3"><i>3</i> Review &amp; install</span>
+    </div>
+
+    <div data-step="1">
+      <div class="grid2">
+        <div>
+          <label for="f-domain">Install on</label>
+          <select id="f-domain"><option>mayasbakery.com</option><option>shop.mayasbakery.com</option><option>new-site.mayasbakery.com</option></select>
+          <p class="hint">Only domains on your account show up.</p>
+        </div>
+        <div>
+          <label for="f-dir">Folder (optional)</label>
+          <input id="f-dir" placeholder="Leave blank for the main site" />
+          <p class="hint">Leave blank to put the site at the domain. Use "blog" for mayasbakery.com/blog.</p>
+        </div>
+      </div>
+      <label>What is included</label>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="pill">✓ Free SSL</span><span class="pill">✓ Nightly backups</span><span class="pill">✓ Email set up for you</span><span class="pill">✓ Auto-updates on Growth and up</span>
+      </div>
+      <div style="margin-top: 20px; display: flex; gap: 8px;">
+        <button class="btn secondary" data-back-catalog type="button">← All apps</button>
+        <button class="btn" data-next="2" type="button">Continue →</button>
+      </div>
+    </div>
+
+    <div data-step="2" class="hidden">
+      <div class="grid2">
+        <div>
+          <label for="f-title">Site title</label>
+          <input id="f-title" value="Maya's Bakery" />
+          <p class="hint">You can change this later.</p>
+        </div>
+        <div>
+          <label for="f-admin">Admin username</label>
+          <input id="f-admin" value="maya" />
+        </div>
+        <div>
+          <label for="f-email">Admin email</label>
+          <input id="f-email" value="maya@mayasbakery.com" />
+          <p class="hint">Password resets and update notices go here.</p>
+        </div>
+        <div>
+          <label for="f-pass">Admin password</label>
+          <input id="f-pass" type="text" value="Bakery-Sunrise-42" />
+          <p class="hint">We made a strong one. Save it in your password manager.
+            <button type="button" id="gen-pass" style="background: none; border: 0; color: var(--green); font-weight: 700; font: inherit; font-size: 12.5px; min-height: 32px;">↻ Generate another</button>
+          </p>
+        </div>
+      </div>
+      <div style="margin-top: 20px; display: flex; gap: 8px;">
+        <button class="btn secondary" data-next="1" type="button">← Back</button>
+        <button class="btn" data-next="3" type="button">Review &amp; install →</button>
+      </div>
+    </div>
+
+    <div data-step="3" class="hidden">
+      <div class="card" style="background: var(--card2);">
+        <h3 style="text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--ink);">Ready to install <span id="review-app">WordPress</span></h3>
+        <div class="row"><span>Location</span><b id="review-loc">mayasbakery.com</b></div>
+        <div class="row"><span>Site title</span><b id="review-title">Maya's Bakery</b></div>
+        <div class="row"><span>Includes</span><span>Database · SSL · First backup · Welcome email</span></div>
+      </div>
+      <div id="install-run" class="hidden" style="margin-top: 18px;">
+        <div class="progress"><i id="prog-bar"></i></div>
+        <ul class="checklist" id="prog-list">
+          <li data-p="18">Creating database &amp; secure credentials</li>
+          <li data-p="45">Copying app files</li>
+          <li data-p="68">Turning on SSL for mayasbakery.com</li>
+          <li data-p="86">Running the first backup</li>
+          <li data-p="100">Sending your login details</li>
+        </ul>
+      </div>
+      <div id="install-done" class="hidden" style="margin-top: 18px;">
+        <div class="card" style="border-color: var(--green); background: var(--green-soft);">
+          <b style="font-size: 16px;">Your site is live.</b>
+          <p style="margin: 6px 0 12px; font-size: 14px;"><span id="done-app">WordPress</span> is installed at <b id="done-loc">mayasbakery.com</b>. We emailed the login details to maya@mayasbakery.com and took the first backup.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a class="btn" href="/panel">Back to control panel</a>
+            <button class="btn secondary" data-back-catalog type="button">Install another app</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 20px; display: flex; gap: 8px;" id="step3-actions">
+        <button class="btn secondary" data-next="2" type="button">← Back</button>
+        <button class="btn" id="do-install" type="button">Install now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Debounced app search (~200ms) ---
+    var searchInput = document.getElementById("app-search");
+    var appCards = Array.prototype.slice.call(document.querySelectorAll(".app"));
+    var appEmpty = document.getElementById("app-empty");
+    var searchTimer = null;
+    searchInput.addEventListener("input", function () {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        var q = searchInput.value.trim().toLowerCase();
+        var shown = 0;
+        appCards.forEach(function (card) {
+          var match = !q || card.dataset.search.indexOf(q) !== -1;
+          card.classList.toggle("hidden", !match);
+          if (match) shown++;
+        });
+        appEmpty.classList.toggle("hidden", shown > 0);
+      }, 200);
+    });
+
+    // --- Install wizard (client-side demo, 3 steps) ---
+    var selectedApp = "WordPress";
+    var catalog = document.getElementById("catalog");
+    var wizard = document.getElementById("wizard");
+
+    document.querySelectorAll(".app").forEach(function (a) {
+      a.addEventListener("click", function () {
+        document.querySelectorAll(".app").forEach(function (x) { x.classList.remove("sel"); });
+        a.classList.add("sel");
+        selectedApp = a.dataset.app;
+        document.getElementById("start-app-name").textContent = selectedApp;
+        document.getElementById("review-app").textContent = selectedApp;
+        document.getElementById("done-app").textContent = selectedApp;
+      });
+    });
+
+    function gotoStep(n) {
+      wizard.querySelectorAll("[data-step]").forEach(function (s) { s.classList.toggle("hidden", +s.dataset.step !== n); });
+      wizard.querySelectorAll("[data-sdot]").forEach(function (d) {
+        var k = +d.dataset.sdot;
+        d.classList.toggle("on", k === n);
+        d.classList.toggle("done", k < n);
+      });
+      if (n === 3) {
+        document.getElementById("review-title").textContent = document.getElementById("f-title").value || "Untitled site";
+        var d = document.getElementById("f-domain").value;
+        var dir = document.getElementById("f-dir").value.trim();
+        var loc = dir ? d + "/" + dir : d;
+        document.getElementById("review-loc").textContent = loc;
+        document.getElementById("done-loc").textContent = loc;
+      }
+    }
+
+    document.getElementById("start-install").addEventListener("click", function () {
+      catalog.classList.add("hidden");
+      wizard.classList.remove("hidden");
+      gotoStep(1);
+    });
+    document.querySelectorAll("[data-back-catalog]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        wizard.classList.add("hidden");
+        catalog.classList.remove("hidden");
+        document.getElementById("install-run").classList.add("hidden");
+        document.getElementById("install-done").classList.add("hidden");
+        document.getElementById("step3-actions").classList.remove("hidden");
+        document.querySelectorAll("#prog-list li").forEach(function (li) { li.classList.remove("done"); });
+        document.getElementById("prog-bar").style.width = "0";
+      });
+    });
+    wizard.querySelectorAll("[data-next]").forEach(function (b) {
+      b.addEventListener("click", function () { gotoStep(+b.dataset.next); });
+    });
+    document.getElementById("gen-pass").addEventListener("click", function () {
+      var words = ["Bakery", "Sunrise", "Fresno", "River", "Maple", "Cedar", "Harvest", "Willow"];
+      var w = words[Math.floor(Math.random() * words.length)] + "-" + words[Math.floor(Math.random() * words.length)] + "-" + Math.floor(10 + Math.random() * 89);
+      document.getElementById("f-pass").value = w;
+    });
+    document.getElementById("do-install").addEventListener("click", function () {
+      var run = document.getElementById("install-run");
+      run.classList.remove("hidden");
+      document.getElementById("step3-actions").classList.add("hidden");
+      var bar = document.getElementById("prog-bar");
+      var items = document.querySelectorAll("#prog-list li");
+      var i = 0;
+      function tick() {
+        if (i > 0) items[i - 1].classList.add("done");
+        if (i >= items.length) {
+          document.getElementById("install-done").classList.remove("hidden");
+          return;
+        }
+        bar.style.width = items[i].dataset.p + "%";
+        i++;
+        setTimeout(tick, 650);
+      }
+      tick();
+    });
+  </script>
+</Layout>
