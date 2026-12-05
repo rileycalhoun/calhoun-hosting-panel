@@ -1,0 +1,145 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Control Panel" active="panel" description="Control panel for mayasbakery.com: site health, WordPress, staging, backups, email, and DNS.">
+  <div class="eyebrow">Control Panel</div>
+  <h1>mayasbakery.com</h1>
+  <p class="sub">Live. Los Angeles server, about 10 ms from Fresno. SSL active.</p>
+  <p class="demo-note">Front-end demo. Buttons that would change something on a real server show a queued state instead. No live backend yet.</p>
+
+  <img class="hero-img" src="/servers.webp" alt="CalhounHosting servers" width="1120" height="420" loading="lazy" />
+
+  <div class="tracks">
+    <div class="track">
+      <h3>Node.js project</h3>
+      <p>Already have a project? Deploy it here. We handle the deploy, SSL, and keeping it online.</p>
+      <ul>
+        <li>Node.js or Python projects</li>
+        <li>Connect a repo or upload files. We build and deploy it.</li>
+        <li>Same mail servers. Use the login details we give you in your app.</li>
+      </ul>
+      <a class="btn secondary small" href="/deploy">Deploy a project</a>
+    </div>
+    <div class="track hot">
+      <h3>Site builder</h3>
+      <p>No code? Pick an app. WordPress is the main one, plus the tools most small businesses need.</p>
+      <ul>
+        <li>WordPress and WooCommerce, one click</li>
+        <li>Contact forms, galleries, and booking</li>
+        <li>Email connects on its own. Forms and notifications work right away.</li>
+      </ul>
+      <a class="btn small" href="/installer">Browse the builder →</a>
+    </div>
+  </div>
+
+  <div class="grid3" data-skeleton-group>
+    <div class="card">
+      <h3>Site health</h3>
+      <div class="skel-block">
+        <div class="skel skel-line tall"></div>
+        <div class="skel skel-line"></div>
+        <div class="skel skel-line short"></div>
+      </div>
+      <div class="real-block hidden">
+        <div class="big" style="color: var(--green);">Healthy</div>
+        <p style="font-size: 13px; color: var(--muted); margin: 4px 0 0;">Uptime 99.98% · last 30 days<br />SSL renews automatically</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>WordPress</h3>
+      <div class="skel-block">
+        <div class="skel skel-line tall"></div>
+        <div class="skel skel-line"></div>
+        <div class="skel skel-line short"></div>
+      </div>
+      <div class="real-block hidden">
+        <div class="big">6.7 <span style="font-size: 13px; color: var(--muted); font-weight: 600;">up to date</span></div>
+        <p style="font-size: 13px; color: var(--muted); margin: 4px 0 0;">Auto-updates on (Growth)<br />14 plugins · all current</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Staging</h3>
+      <div class="skel-block">
+        <div class="skel skel-line tall"></div>
+        <div class="skel skel-line"></div>
+        <div class="skel skel-line short"></div>
+      </div>
+      <div class="real-block hidden">
+        <div class="big">Ready</div>
+        <p style="font-size: 13px; color: var(--muted); margin: 4px 0 10px;">staging.mayasbakery.com<br />Test changes safely first.</p>
+        <button class="btn secondary small" type="button">Open staging</button>
+        <button class="btn small" type="button">Push to live</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2 stack">
+    <div class="card">
+      <h3>Backups and restore</h3>
+      <div class="row"><span>Today, 2:14 AM <span class="pill" style="margin-left: 6px;">Auto</span></span><button class="btn secondary small restore-btn" type="button">Restore</button></div>
+      <div class="row"><span>Yesterday, 2:11 AM</span><button class="btn secondary small restore-btn" type="button">Restore</button></div>
+      <div class="row"><span>Dec 3, 2:09 AM</span><button class="btn secondary small restore-btn" type="button">Restore</button></div>
+      <p class="hint" id="restore-note">We save a copy of your current site before a restore, so you can undo it.</p>
+    </div>
+    <div class="card">
+      <h3>Site details</h3>
+      <div class="kv">
+        <div><b>PHP</b>8.3</div>
+        <div><b>Database</b>MySQL · 212 MB</div>
+        <div><b>Files</b><span class="mono">/sites/mayasbakery</span></div>
+        <div><b>Visitors (30d)</b>8,412</div>
+      </div>
+      <div style="margin-top: 14px;">
+        <h3 style="margin-bottom: 8px;">Quick files</h3>
+        <div class="file"><span>wp-content / uploads</span><span>1.2 GB</span></div>
+        <div class="file"><span>wp-config.php</span><span>Locked</span></div>
+        <div class="file"><span>themes / mayas-theme</span><span>—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card stack">
+    <h3>Email, included on every plan</h3>
+    <div class="row"><span><b>orders@mayasbakery.com</b> <span style="color: var(--muted);">, 1.8 GB</span></span><span class="pill">Active</span></div>
+    <div class="row"><span><b>hello@mayasbakery.com</b> <span style="color: var(--muted);">, 640 MB</span></span><span class="pill">Active</span></div>
+    <div class="row"><span><b>maya@mayasbakery.com</b> <span style="color: var(--muted);">, 2.1 GB</span></span><span class="pill">Active</span></div>
+    <p class="hint" style="margin-bottom: 6px;">Webmail, spam filtering, and phone setup are all here. 3 more mailboxes on this plan.</p>
+    <h3 style="margin-top: 14px;">Connected for you</h3>
+    <div class="row"><span>Contact form on mayasbakery.com</span><span class="pill">→ orders@ ✓</span></div>
+    <div class="row"><span>WooCommerce order notifications</span><span class="pill">→ orders@ ✓</span></div>
+    <div class="row"><span>Booking confirmations</span><span class="pill">→ hello@ ✓</span></div>
+    <p class="hint">Builder sites use your mailboxes right away. No DNS or SMTP setup. If you bring your own code, you get the same mail servers and the login details for your app.</p>
+  </div>
+
+  <div class="card stack">
+    <h3>Domains and DNS, managed for you</h3>
+    <div class="row"><span>Nameservers</span><span><span class="ns">ns1.calhounhosting.com</span><span class="ns">ns2.calhounhosting.com</span></span></div>
+    <div class="row"><span><span class="mono">A&nbsp;&nbsp;&nbsp;mayasbakery.com</span> <span style="color: var(--muted);">→ your site</span></span><span class="pill">Managed</span></div>
+    <div class="row"><span><span class="mono">MX&nbsp;&nbsp;mayasbakery.com</span> <span style="color: var(--muted);">→ your mailboxes</span></span><span class="pill">Managed</span></div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
+      <span class="pill">✓ DNSSEC on</span><span class="pill">✓ DDoS protection</span><span class="pill">✓ Automatic SSL</span><span class="pill gray">Powered by Cloudflare</span>
+    </div>
+    <p class="hint">Maya changed her nameservers once when she signed up. We have added every record since then for her site, email, and shop. <a href="/dns">How DNS setup works →</a></p>
+  </div>
+
+  <script>
+    // Skeleton screens: shimmer first, real content on load.
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        document.querySelectorAll("[data-skeleton-group] .skel-block").forEach(function (el) { el.classList.add("hidden"); });
+        document.querySelectorAll("[data-skeleton-group] .real-block").forEach(function (el) { el.classList.remove("hidden"); });
+      }, 350);
+    });
+    // One-click restore: client-side demo state, no backend.
+    document.querySelectorAll(".restore-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var n = document.getElementById("restore-note");
+        n.textContent = "Restore queued. We save the current site first, then roll back. Maya gets a confirmation email when it is done, about 2 minutes.";
+        b.textContent = "Restore queued ✓";
+        b.disabled = true;
+        setTimeout(function () { b.textContent = "Restore"; b.disabled = false; }, 4000);
+      });
+    });
+  </script>
+</Layout>
