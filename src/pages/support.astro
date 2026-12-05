@@ -1,0 +1,60 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Support" active="support" description="Open a support ticket. A real person in Fresno answers.">
+  <div class="eyebrow">Client Area</div>
+  <h1>Support</h1>
+  <p class="sub">Tickets go to a real person in Fresno, not a script. Tell us what is wrong and we will get back to you.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Open a ticket</h3>
+      <form id="ticket-form">
+        <label for="t-subject">Subject</label>
+        <input id="t-subject" type="text" placeholder="e.g. My contact form stopped sending mail" required />
+        <label for="t-service">About</label>
+        <select id="t-service">
+          <option>mayasbakery.com — WordPress</option>
+          <option>shop.mayasbakery.com — WooCommerce</option>
+          <option>api.mayasbakery.com — Node.js project</option>
+          <option>Email — 6 mailboxes</option>
+          <option>Billing and invoices</option>
+          <option>Something else</option>
+        </select>
+        <label for="t-message">What is happening?</label>
+        <textarea id="t-message" placeholder="What you were doing, what you expected, and what happened instead." required></textarea>
+        <p class="hint">Priority email support is a Pro perk. Growth customers still get a reply from a real person, usually the same day.</p>
+        <div style="margin-top: 16px;">
+          <button class="btn" type="submit">Send ticket</button>
+        </div>
+      </form>
+      <div id="ticket-done" class="hidden" style="margin-top: 16px;">
+        <div class="card" style="border-color: var(--green); background: var(--green-soft);">
+          <b>Ticket sent.</b>
+          <p style="margin: 6px 0 0; font-size: 14px;">Thanks, Maya. We will reply to maya@mayasbakery.com. This is a demo, so nothing was actually sent yet.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom: 14px;">
+        <h3>Open tickets</h3>
+        <div class="row"><span><b>#1842 — Contact form emails</b><br /><span style="color: var(--muted); font-size: 12.5px;">Opened Dec 3 · Waiting on you</span></span><span class="pill amber">Open</span></div>
+        <div class="row"><span><b>#1790 — Staging push</b><br /><span style="color: var(--muted); font-size: 12.5px;">Opened Nov 21 · Resolved</span></span><span class="pill">Closed</span></div>
+      </div>
+      <div class="card">
+        <h3>Before you write in</h3>
+        <p style="font-size: 13.5px; color: var(--muted); margin: 4px 0;">Most fixes are quick: check the site status in the <a href="/panel">control panel</a>, and try restoring last night's backup if an update broke something. If it is still broken, send a ticket and we will look at it ourselves.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Demo only: no backend, so the form just shows a confirmation state.
+    document.getElementById("ticket-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("ticket-form").classList.add("hidden");
+      document.getElementById("ticket-done").classList.remove("hidden");
+    });
+  </script>
+</Layout>
