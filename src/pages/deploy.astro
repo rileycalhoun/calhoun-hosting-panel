@@ -1,0 +1,116 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Deploy a project" active="deploy" description="Deploy a Node.js or Python project: connect a repo or upload files.">
+  <div class="eyebrow">Control Panel</div>
+  <h1>Deploy a project</h1>
+  <p class="sub">Bring a Node.js or Python project. Connect a repo or upload files, and we build it and keep it online. Same mail servers as the site builder.</p>
+  <p class="demo-note">Front-end demo. Repo connect, upload, and deploys do nothing yet. No live backend.</p>
+
+  <div class="tabs" role="tablist" aria-label="Deploy source">
+    <button class="on" data-tab="repo" type="button">Connect a repo</button>
+    <button data-tab="upload" type="button">Upload files</button>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="card" id="tab-repo">
+        <h3>Connect a repo</h3>
+        <label for="repo-url">Repo URL</label>
+        <input id="repo-url" type="text" placeholder="https://github.com/mayasbakery/api" />
+        <label for="repo-branch">Branch</label>
+        <input id="repo-branch" type="text" value="main" />
+        <label for="repo-runtime">Runtime</label>
+        <select id="repo-runtime">
+          <option>Node.js 22</option>
+          <option>Node.js 20</option>
+          <option>Python 3.12</option>
+          <option>Python 3.11</option>
+        </select>
+        <label for="repo-cmd">Build command (optional)</label>
+        <input id="repo-cmd" type="text" placeholder="npm run build" />
+        <label for="repo-start">Start command</label>
+        <input id="repo-start" type="text" placeholder="npm start" />
+        <div style="margin-top: 16px;">
+          <button class="btn" id="deploy-btn" type="button">Deploy from repo</button>
+        </div>
+      </div>
+      <div class="card hidden" id="tab-upload">
+        <h3>Upload files</h3>
+        <p style="font-size: 13.5px; color: var(--muted); margin: 4px 0 12px;">Zip your project and upload it. Include your package.json or requirements.txt so we know how to build it.</p>
+        <label for="upload-file">Project zip</label>
+        <input id="upload-file" type="file" accept=".zip" />
+        <label for="upload-runtime">Runtime</label>
+        <select id="upload-runtime">
+          <option>Node.js 22</option>
+          <option>Node.js 20</option>
+          <option>Python 3.12</option>
+          <option>Python 3.11</option>
+        </select>
+        <div style="margin-top: 16px;">
+          <button class="btn" id="upload-btn" type="button">Upload and deploy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Build log</h3>
+      <div class="logbox" id="build-log"><span class="dim">No deploy yet. Start one and the build log shows up here.</span></div>
+      <p class="hint" id="deploy-note">Deploys run on the Los Angeles server. Rollback to the last good deploy is one click.</p>
+    </div>
+  </div>
+
+  <div class="card stack">
+    <h3>Your Node.js project</h3>
+    <div class="row"><span><b>api.mayasbakery.com</b><br /><span style="color: var(--muted); font-size: 12.5px;">Node.js 22 · main branch · Last deploy Dec 4</span></span><span class="pill">● Online</span></div>
+    <div class="row"><span>Mail</span><span>Same mail servers. Login details are in the project settings.</span></div>
+    <div class="row"><span>SSL</span><span class="pill">Automatic ✓</span></div>
+  </div>
+
+  <script>
+    // Tab switch: repo vs upload.
+    document.querySelectorAll("[data-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("[data-tab]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+        document.getElementById("tab-repo").classList.toggle("hidden", btn.dataset.tab !== "repo");
+        document.getElementById("tab-upload").classList.toggle("hidden", btn.dataset.tab !== "upload");
+      });
+    });
+
+    // Fake build log, client-side only. No backend, nothing actually deploys.
+    var log = document.getElementById("build-log");
+    var note = document.getElementById("deploy-note");
+    function fakeDeploy(source) {
+      var lines = [
+        "$ connecting to " + source + " ...",
+        "$ pulling latest code ...",
+        "$ installing dependencies ...",
+        "$ running build ...",
+        "$ starting app on port 3000 ...",
+        "✓ deploy finished — demo only, nothing was deployed",
+      ];
+      log.textContent = "";
+      var i = 0;
+      function next() {
+        if (i >= lines.length) {
+          note.textContent = "Demo only: no deploy ran. When the backend is ready, this log will show the real build.";
+          return;
+        }
+        log.textContent += lines[i] + "\n";
+        i++;
+        setTimeout(next, 500);
+      }
+      next();
+    }
+    document.getElementById("deploy-btn").addEventListener("click", function () {
+      var url = document.getElementById("repo-url").value.trim() || "your repo";
+      fakeDeploy(url);
+    });
+    document.getElementById("upload-btn").addEventListener("click", function () {
+      var f = document.getElementById("upload-file");
+      var name = f.files && f.files[0] ? f.files[0].name : "your zip";
+      fakeDeploy(name);
+    });
+  </script>
+</Layout>
