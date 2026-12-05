@@ -1,5 +1,5 @@
-# Build stage: Astro static build
-FROM node:20-alpine AS build
+# Build stage: Astro static build (Astro 7 needs Node >= 22.23.4)
+FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
