@@ -1,0 +1,51 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { customer } from "../../data/site";
+---
+
+<Layout title="Live" active="domains">
+  <h1 class="page-title">Domains</h1>
+  <p class="page-sub">Domains for {customer.business}</p>
+  <p class="note step-label">Step 6 of 6 &middot; Live</p>
+
+  <div class="card">
+    <h2 class="card-title">{customer.domain} is live</h2>
+    <p class="card-sub">Your domain is pointed at us and ready to use.</p>
+
+    <div class="row-card live-row">
+      <div class="row">
+        <span class="row-main row-title">{customer.domain}</span>
+        <span class="pill pill-green">Live &middot; SSL on</span>
+      </div>
+    </div>
+
+    <p class="note live-note">
+      Pick this domain in Deploy, step 3, when you launch a project.
+    </p>
+
+    <div class="flow-nav">
+      <span class="spacer"></span>
+      <a class="btn" href="/domains">Done</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .step-label {
+    margin-top: -16px;
+    margin-bottom: 24px;
+  }
+  .live-row {
+    margin-top: 24px;
+  }
+  .live-note {
+    margin-top: 24px;
+  }
+  .flow-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+</style>

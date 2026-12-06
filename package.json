@@ -1,0 +1,1 @@
+{"dependencies":{"astro":"^7.4.14"},"description":"CalhounHosting client area and control panel — one Astro app, one login. Front-end demo, no live backend yet.","name":"calhounhosting-panel","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"1.0.0"}

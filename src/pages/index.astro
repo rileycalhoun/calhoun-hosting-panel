@@ -1,0 +1,83 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { customer } from "../data/site";
+---
+
+<Layout title="Overview" chrome="app" active="overview">
+  <h1 class="page-title">Overview</h1>
+  <p class="page-sub">{customer.business} — {customer.plan} plan</p>
+
+  <div class="overview-grid">
+    <section class="card btn-card">
+      <span class="label">Your plan</span>
+      <h2 class="card-title">{customer.plan}</h2>
+      <div class="card-body">
+        <p class="plan-price">${customer.planPrice} a month</p>
+        <p>10 sites, 50 GB storage, staging, one-click restore</p>
+        <p>Renews {customer.renews}</p>
+      </div>
+      <a class="btn" href="/purchase">Change plan</a>
+    </section>
+
+    <section class="card">
+      <span class="label">Usage</span>
+      <div class="meter-row"><span>Storage</span><span>18.4 GB of 50 GB</span></div>
+      <div class="meter"><i style="width: 36.8%"></i></div>
+      <div class="meter-row"><span>Sites</span><span>4 of 10</span></div>
+      <div class="meter"><i style="width: 40%"></i></div>
+    </section>
+
+    <section class="card">
+      <span class="label">Invoices</span>
+      <div class="card-body">
+        <p>Next invoice: January 1, 2027 — $10.00</p>
+        <p>Last invoice: December 1, 2026 — $10.00, Paid</p>
+        <p class="more-link"><a href="/invoices">View all invoices</a></p>
+      </div>
+    </section>
+
+    <section class="card btn-card">
+      <span class="label">Support</span>
+      <div class="card-body">
+        <p>Open a ticket. We reply by email.</p>
+      </div>
+      <a class="btn" href="/support">New ticket</a>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 24px;
+  }
+  .overview-grid .card + .card {
+    margin-top: 0;
+  }
+  .overview-grid .label {
+    display: block;
+    margin-bottom: 12px;
+  }
+  .plan-price {
+    font-weight: 500;
+  }
+  .card .btn {
+    margin-top: 20px;
+  }
+  .more-link {
+    margin-top: 20px;
+  }
+  .meter + .meter-row {
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) {
+    .overview-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .btn-card {
+      padding-bottom: 8px;
+    }
+  }
+</style>

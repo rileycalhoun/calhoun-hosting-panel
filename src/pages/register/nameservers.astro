@@ -1,0 +1,31 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Point your domain at us" chrome="bare">
+  <div style="max-width: 640px; margin: 64px auto; padding: 0 20px;">
+    <div class="auth-card">
+      <h1 class="page-title">Point your domain at us</h1>
+      <p class="card-sub">Change the nameservers at your registrar to:</p>
+      <div style="height: 24px;"></div>
+      <div class="row-card">
+        <div class="row">
+          <span class="mono">ns1.calhounhosting.com</span>
+          <span class="spacer"></span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+      <div style="height: 12px;"></div>
+      <div class="row-card">
+        <div class="row">
+          <span class="mono">ns2.calhounhosting.com</span>
+          <span class="spacer"></span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+      <p style="margin-top: 24px;">Do this once. After that we handle your DNS, email, and SSL.</p>
+      <div style="height: 24px;"></div>
+      <button class="btn" type="button">I&rsquo;ve pointed my nameservers</button>
+    </div>
+  </div>
+</Layout>

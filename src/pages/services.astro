@@ -1,0 +1,101 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { customer } from "../data/site";
+---
+
+<Layout title="Services" chrome="app" active="services">
+  <h1 class="page-title">Services</h1>
+  <p class="page-sub">4 sites on your {customer.plan} plan</p>
+
+  <span class="label svc-mobile-label">Your sites</span>
+  <div class="svc-head" aria-hidden="true">
+    <span class="label">Site</span>
+    <span class="label">Type</span>
+    <span class="label">Status</span>
+    <span></span>
+  </div>
+
+  <div class="row-card svc-row">
+    <div class="row-title svc-site">{customer.domain}</div>
+    <div class="svc-type">WordPress</div>
+    <div class="svc-status"><span class="pill pill-green">Active</span></div>
+    <span class="chev svc-chev">›</span>
+  </div>
+
+  <div class="row-card svc-row">
+    <div class="row-title svc-site">orders.{customer.domain}</div>
+    <div class="svc-type">WooCommerce</div>
+    <div class="svc-status"><span class="pill pill-green">Active</span></div>
+    <span class="chev svc-chev">›</span>
+  </div>
+
+  <div class="row-card svc-row">
+    <div class="row-title svc-site">gallery.{customer.domain}</div>
+    <div class="svc-type">WordPress</div>
+    <div class="svc-status"><span class="pill pill-green">Active</span></div>
+    <span class="chev svc-chev">›</span>
+  </div>
+
+  <div class="row-card svc-row">
+    <div class="row-title svc-site">staging.{customer.domain}</div>
+    <div class="svc-type">Staging</div>
+    <div class="svc-status"><span class="pill pill-grey">Staging</span></div>
+    <span class="chev svc-chev">›</span>
+  </div>
+</Layout>
+
+<style>
+  .svc-head,
+  .svc-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px 200px 24px;
+    align-items: center;
+    gap: 16px;
+  }
+  .svc-head {
+    padding: 0 20px 12px;
+  }
+  .svc-row {
+    padding: 24px 20px;
+  }
+  .svc-mobile-label {
+    display: none;
+  }
+  @media (max-width: 860px) {
+    .svc-head {
+      display: none;
+    }
+    .svc-mobile-label {
+      display: block;
+      margin-bottom: 12px;
+    }
+    .svc-row {
+      grid-template-columns: minmax(0, 1fr) 24px;
+      grid-template-areas:
+        "site chev"
+        "type chev"
+        "status chev";
+      row-gap: 4px;
+      padding: 14px 16px;
+    }
+    .svc-site {
+      grid-area: site;
+    }
+    .svc-type {
+      grid-area: type;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .svc-status {
+      grid-area: status;
+    }
+    .svc-status .pill {
+      display: flex;
+      justify-content: center;
+    }
+    .svc-chev {
+      grid-area: chev;
+      align-self: center;
+    }
+  }
+</style>

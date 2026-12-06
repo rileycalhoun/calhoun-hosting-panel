@@ -1,0 +1,39 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Deploy" active="deploy" chrome="app">
+  <h1 class="page-title">Deploy</h1>
+  <p class="page-sub">Node.js project</p>
+
+  <div class="card">
+    <p><span class="pill pill-green">Live</span></p>
+    <h2 class="card-title live-title">orders-api is live</h2>
+    <p class="card-sub">Your project is deployed and ready to use.</p>
+    <div class="action-row">
+      <button class="btn" type="button">Open now &rsaquo;</button>
+      <a class="gear-btn" href="/settings" aria-label="Deployment settings">&#9881;</a>
+    </div>
+
+    <hr class="divider" />
+
+    <p class="label">Deploy log</p>
+    <pre class="log">Cloning repo...
+Installing dependencies...
+Build finished
+Starting app...
+<span class="ok">App live</span></pre>
+  </div>
+</Layout>
+
+<style>
+  .live-title {
+    margin-top: 12px;
+  }
+  .action-row {
+    margin-top: 20px;
+  }
+  .log {
+    margin-top: 12px;
+  }
+</style>

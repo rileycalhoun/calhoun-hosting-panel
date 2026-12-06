@@ -1,0 +1,80 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { plans } from "../../data/site";
+---
+
+<Layout title="Choose a plan" chrome="bare">
+  <div class="purchase-wrap">
+    <h1 class="page-title">Choose a plan</h1>
+    <p class="page-sub">No prepay. Same price every month.</p>
+    <div class="plans">
+      {
+        plans.map((plan) => (
+          <article class={plan.name === "Growth" ? "plan-card selected" : "plan-card"}>
+            <h2 class="plan-name">{plan.name}</h2>
+            <p class="plan-price">
+              ${plan.price} <span>a month</span>
+            </p>
+            <ul class="plan-features">
+              {plan.features.map((feature) => (
+                <li>{feature}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <div class="purchase-actions">
+      <a class="btn" href="/purchase/checkout">Continue with Growth</a>
+      <p class="note">You can change plans later.</p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .purchase-wrap {
+    max-width: 1344px;
+    margin: 0 auto;
+    padding: 44px 48px 64px;
+  }
+  .plan-name {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+  .purchase-actions {
+    margin-top: 40px;
+  }
+  .purchase-actions .btn {
+    min-width: 280px;
+    padding: 14px 28px;
+  }
+  .purchase-actions .note {
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) {
+    .purchase-wrap {
+      padding: 24px 16px 48px;
+    }
+    .plan-name {
+      display: inline;
+    }
+    .plan-price {
+      display: inline;
+      font-size: 15px;
+    }
+    .plan-price::before {
+      content: "\2014  ";
+    }
+    .plan-price span {
+      font-size: 15px;
+    }
+    .purchase-actions {
+      margin-top: 24px;
+    }
+    .purchase-actions .btn {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>

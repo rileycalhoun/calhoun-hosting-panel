@@ -1,0 +1,102 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { customer } from "../data/site";
+---
+
+<Layout title="Control panel" active="panel" chrome="app">
+  <h1 class="page-title">Control panel</h1>
+  <p class="page-sub mono">{customer.domain}</p>
+
+  <div class="stats">
+    <div class="card stat">
+      <p class="label">Sites</p>
+      <p class="stat-value">4 of 10</p>
+      <p class="stat-sub">4 sites live</p>
+    </div>
+    <div class="card stat">
+      <p class="label">Storage</p>
+      <p class="stat-value">18.4 GB</p>
+      <p class="stat-sub">of 50 GB</p>
+    </div>
+    <div class="card stat">
+      <p class="label">Email accounts</p>
+      <p class="stat-value">3</p>
+      <p class="stat-sub">mailboxes set up</p>
+    </div>
+    <div class="card stat">
+      <p class="label">Backups</p>
+      <p class="stat-value">Nightly</p>
+      <p class="stat-sub">Last backup: today, 3:00 AM</p>
+    </div>
+  </div>
+
+  <div class="card section">
+    <p class="label">What do you want to do?</p>
+    <div class="row-card">
+      <a class="row" href="/deploy">
+        <div class="row-main">
+          <p class="row-title">Deploy a Node.js project</p>
+          <p class="row-sub">Push code from a repo and we put it live for you.</p>
+        </div>
+        <span>Go to Deploy</span>
+        <span class="chev" aria-hidden="true">&rsaquo;</span>
+      </a>
+      <a class="row" href="/">
+        <div class="row-main">
+          <p class="row-title">Manage your sites and invoices</p>
+        </div>
+        <span>Client area</span>
+        <span class="chev" aria-hidden="true">&rsaquo;</span>
+      </a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .stat {
+    margin-top: 0;
+  }
+  .stat .label {
+    margin-bottom: 8px;
+  }
+  .stat-value {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .stat-sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .row-card {
+    margin-top: 16px;
+  }
+  a.row {
+    color: var(--ink);
+  }
+  a.row:hover {
+    text-decoration: none;
+    background: #f3eddc;
+  }
+  a.row span {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--green);
+    white-space: nowrap;
+  }
+  @media (max-width: 860px) {
+    .stats {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stat-sub {
+      font-size: 14px;
+    }
+  }
+</style>

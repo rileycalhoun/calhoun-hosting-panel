@@ -1,0 +1,75 @@
+---
+import { customer, navSections } from "../data/site";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  active?: string;
+  chrome?: "app" | "bare";
+}
+
+const { title, active, chrome = "app" } = Astro.props;
+const pageTitle = `${title} — CalhounHosting`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="CalhounHosting client area and control panel." />
+    <link rel="icon" href="data:," />
+    <title>{pageTitle}</title>
+    <link rel="preload" href="/fonts/PinyonScript-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Manrope-500.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    {chrome === "app" ? (
+      <div class="shell">
+        <aside class="sidebar">
+          {navSections.map((section) => (
+            <div>
+              <div class="side-label">{section.label}</div>
+              {section.links.map((link) => (
+                <a href={link.href} class={active === link.key ? "side-link active" : "side-link"}>{link.label}</a>
+              ))}
+            </div>
+          ))}
+        </aside>
+        <div class="main">
+          <header class="topbar">
+            <div class="topbar-left">
+              <a class="wordmark" href="/">CalhounHosting</a>
+            </div>
+            <div class="topbar-right">
+              <a class="account" href="/account-menu">
+                <span class="avatar">R</span>
+                <span class="account-name">{customer.business}</span>
+                <span class="account-chev">⌄</span>
+              </a>
+              <a class="burger" href="/drawer" aria-label="Menu"><span></span><span></span><span></span></a>
+            </div>
+          </header>
+          <main class="content">
+            <slot />
+          </main>
+        </div>
+      </div>
+    ) : (
+      <div>
+        <header class="topbar">
+          <div class="topbar-left">
+            <a class="wordmark" href="/">CalhounHosting</a>
+          </div>
+          <div class="topbar-right">
+            <a class="btn btn-light btn-sm" href="/login">Log in</a>
+          </div>
+        </header>
+        <main>
+          <slot />
+        </main>
+      </div>
+    )}
+  </body>
+</html>

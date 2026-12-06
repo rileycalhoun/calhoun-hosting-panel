@@ -1,0 +1,140 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { customer } from "../data/site";
+---
+
+<Layout title="Invoices" chrome="app" active="invoices">
+  <h1 class="page-title">Invoices</h1>
+  <p class="page-sub">Billing for {customer.business}</p>
+
+  <div class="inv-head" aria-hidden="true">
+    <span class="label">Invoice</span>
+    <span class="label">Date</span>
+    <span class="label">Amount</span>
+    <span class="label">Status</span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="row-card inv-row">
+    <div class="row-title inv-num">#1053</div>
+    <div class="inv-date">January 1, 2027</div>
+    <div class="row-amount inv-amount">$10.00</div>
+    <div class="inv-status"><span class="pill pill-amber">Due</span></div>
+    <span class="dl inv-dl">Download</span>
+    <span class="chev inv-chev">›</span>
+  </div>
+
+  <div class="row-card inv-row">
+    <div class="row-title inv-num">#1042</div>
+    <div class="inv-date">December 1, 2026</div>
+    <div class="row-amount inv-amount">$10.00</div>
+    <div class="inv-status"><span class="pill pill-green">Paid</span></div>
+    <span class="dl inv-dl">Download</span>
+    <span class="chev inv-chev">›</span>
+  </div>
+
+  <div class="row-card inv-row">
+    <div class="row-title inv-num">#1031</div>
+    <div class="inv-date">November 1, 2026</div>
+    <div class="row-amount inv-amount">$10.00</div>
+    <div class="inv-status"><span class="pill pill-green">Paid</span></div>
+    <span class="dl inv-dl">Download</span>
+    <span class="chev inv-chev">›</span>
+  </div>
+
+  <div class="row-card inv-row">
+    <div class="row-title inv-num">#1020</div>
+    <div class="inv-date">October 1, 2026</div>
+    <div class="row-amount inv-amount">$10.00</div>
+    <div class="inv-status"><span class="pill pill-green">Paid</span></div>
+    <span class="dl inv-dl">Download</span>
+    <span class="chev inv-chev">›</span>
+  </div>
+
+  <div class="card email-card">
+    <span>Invoices are emailed to</span>
+    <span class="email-addr">{customer.email}</span>
+    <span class="spacer"></span>
+    <button type="button" class="btn btn-light btn-sm">Edit</button>
+  </div>
+</Layout>
+
+<style>
+  .inv-head,
+  .inv-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px 140px 200px auto 24px;
+    align-items: center;
+    gap: 16px;
+  }
+  .inv-head {
+    padding: 0 20px 12px;
+  }
+  .inv-row {
+    padding: 16px 20px;
+  }
+  .dl {
+    color: var(--green);
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .email-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .email-addr {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 860px) {
+    .inv-head {
+      display: none;
+    }
+    .inv-row {
+      grid-template-columns: minmax(0, 1fr) auto auto 24px;
+      grid-template-areas:
+        "num amount status chev"
+        "date amount status chev";
+      column-gap: 12px;
+      row-gap: 2px;
+      padding: 14px 16px;
+    }
+    .inv-num {
+      grid-area: num;
+    }
+    .inv-date {
+      grid-area: date;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .inv-amount {
+      grid-area: amount;
+      align-self: center;
+    }
+    .inv-status {
+      grid-area: status;
+      align-self: center;
+    }
+    .inv-dl {
+      display: none;
+    }
+    .inv-chev {
+      grid-area: chev;
+      align-self: center;
+    }
+    .email-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+    }
+    .email-card .spacer {
+      display: none;
+    }
+    .email-addr {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

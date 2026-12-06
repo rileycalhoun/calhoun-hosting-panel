@@ -1,0 +1,65 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { customer } from "../../data/site";
+---
+
+<Layout title="Point nameservers" active="domains">
+  <h1 class="page-title">Domains</h1>
+  <p class="page-sub">Domains for {customer.business}</p>
+  <p class="note step-label">Step 4 of 6 &middot; Point nameservers</p>
+
+  <div class="card">
+    <h2 class="card-title">Point your nameservers at us</h2>
+    <p class="card-sub">At your registrar, set these nameservers for {customer.domain}.</p>
+
+    <div class="ns-list">
+      <div class="row-card">
+        <div class="row">
+          <span class="row-main mono">ns1.calhounhosting.com</span>
+          <button type="button" class="copy-btn">Copy</button>
+        </div>
+      </div>
+      <div class="row-card">
+        <div class="row">
+          <span class="row-main mono">ns2.calhounhosting.com</span>
+          <button type="button" class="copy-btn">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="note ns-note">
+      After that we manage your DNS in Cloudflare: A records, MX records, SSL.
+      You never touch your registrar again.
+    </p>
+
+    <div class="flow-nav">
+      <a class="back-link" href="/domains/enter">Back</a>
+      <a class="btn" href="/domains/verify">Continue</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .step-label {
+    margin-top: -16px;
+    margin-bottom: 24px;
+  }
+  .ns-list {
+    max-width: 600px;
+    margin-top: 24px;
+  }
+  .ns-note {
+    margin-top: 24px;
+  }
+  .flow-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .back-link {
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>

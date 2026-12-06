@@ -1,0 +1,40 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { customer } from "../../data/site";
+---
+
+<Layout title="Add a domain" active="domains">
+  <h1 class="page-title">Domains</h1>
+  <p class="page-sub">Domains for {customer.business}</p>
+  <p class="note step-label">Step 2 of 6 &middot; Add domain</p>
+
+  <div class="card">
+    <a class="btn" href="/domains/enter">Add a domain</a>
+    <div class="card-body add-copy">
+      <p class="row-title">No domains added yet.</p>
+      <p>Your domains live here. Add one to point it at your sites.</p>
+      <p>We handle DNS, SSL and renewals once it points at us.</p>
+    </div>
+    <div class="flow-nav">
+      <a class="btn" href="/domains/enter">Continue</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .step-label {
+    margin-top: -16px;
+    margin-bottom: 24px;
+  }
+  .add-copy {
+    margin-top: 24px;
+  }
+  .add-copy p + p {
+    margin-top: 8px;
+  }
+  .flow-nav {
+    display: flex;
+    align-items: center;
+    margin-top: 48px;
+  }
+</style>

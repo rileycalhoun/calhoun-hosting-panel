@@ -1,0 +1,35 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Deploy" active="deploy" chrome="app">
+  <h1 class="page-title">Deploy</h1>
+  <p class="page-sub">Node.js project</p>
+
+  <ol class="steps">
+    <li class="current">1 · Source</li>
+    <li>2 · Build</li>
+    <li>3 · Domain &amp; env</li>
+    <li>4 · Review &amp; launch</li>
+  </ol>
+  <p class="page-sub">Step 1 of 4 · Source</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="project-name">Project name</label>
+      <input class="input" id="project-name" type="text" value="orders-api" />
+    </div>
+    <div class="field">
+      <label for="repo">Repository</label>
+      <input class="input" id="repo" type="text" value="github.com/richellesbookstore/orders-api" />
+    </div>
+    <div class="field">
+      <label for="branch">Branch</label>
+      <input class="input" id="branch" type="text" value="main" />
+    </div>
+    <p class="hint">Push to main and we build it. Every push deploys.</p>
+    <div class="action-row">
+      <a class="btn" href="/deploy/build">Continue</a>
+    </div>
+  </div>
+</Layout>

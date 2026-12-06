@@ -1,0 +1,136 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { plans } from "../../data/site";
+
+const plan = plans.find((p) => p.name === "Growth") ?? plans[1];
+---
+
+<Layout title="Checkout" chrome="bare">
+  <div class="checkout-wrap">
+    <h1 class="page-title">Checkout</h1>
+    <p class="page-sub">Pay for Growth with a card.</p>
+    <div class="checkout-grid">
+      <section class="card" aria-label="Your order">
+        <h2 class="card-title">Your order</h2>
+        <div class="order-row">
+          <span>
+            {plan.name} — ${plan.price} a month
+          </span>
+          <span>$10.00</span>
+        </div>
+        <div class="order-row order-mid">
+          <span>Due today</span>
+          <span>$10.00</span>
+        </div>
+        <hr class="divider order-mid" />
+        <div class="order-row">
+          <span>Total due today</span>
+          <span>$10.00</span>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Card details">
+        <h2 class="card-title">Card details</h2>
+        <div class="field">
+          <label for="card-number">Card number</label>
+          <input
+            class="input"
+            id="card-number"
+            type="text"
+            inputmode="numeric"
+            autocomplete="cc-number"
+            placeholder="4242 4242 4242 4242"
+          />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="card-expiry">Expiry</label>
+            <input
+              class="input"
+              id="card-expiry"
+              type="text"
+              inputmode="numeric"
+              autocomplete="cc-exp"
+              placeholder="MM / YY"
+            />
+          </div>
+          <div class="field">
+            <label for="card-cvc">CVC</label>
+            <input
+              class="input"
+              id="card-cvc"
+              type="text"
+              inputmode="numeric"
+              autocomplete="cc-csc"
+              placeholder="123"
+            />
+          </div>
+        </div>
+        <div class="field">
+          <label for="card-name">Name on card</label>
+          <input
+            class="input"
+            id="card-name"
+            type="text"
+            autocomplete="cc-name"
+            placeholder="Richelle"
+          />
+        </div>
+        <button type="button" class="btn btn-block">Pay $10.00</button>
+        <p class="note stripe-note">Payments are processed securely by Stripe.</p>
+        <button type="button" class="link-btn">Or pay with Link</button>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .checkout-wrap {
+    max-width: 1344px;
+    margin: 0 auto;
+    padding: 44px 48px 64px;
+  }
+  .checkout-grid {
+    display: grid;
+    grid-template-columns: 520px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .order-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+  }
+  .stripe-note {
+    margin-top: 12px;
+    text-align: center;
+  }
+  .link-btn {
+    display: block;
+    margin: 8px auto 0;
+    padding: 4px 8px;
+    background: none;
+    border: 0;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  @media (max-width: 860px) {
+    .checkout-wrap {
+      padding: 24px 16px 48px;
+    }
+    .checkout-grid {
+      grid-template-columns: 1fr;
+    }
+    /* Mobile frame: order card shows plan + total only, no Due today row. */
+    .order-mid {
+      display: none;
+    }
+    /* Mobile frame: Expiry and CVC stay side by side. */
+    .checkout-grid .field-row {
+      flex-direction: row;
+      gap: 12px;
+    }
+  }
+</style>

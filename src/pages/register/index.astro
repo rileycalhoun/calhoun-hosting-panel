@@ -1,0 +1,30 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Create your account" chrome="bare">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1 class="page-title">Create your account</h1>
+      <p class="card-sub">One account for billing and hosting.</p>
+      <div style="height: 24px;"></div>
+      <div class="field">
+        <label for="first-name">First name</label>
+        <input class="input" type="text" id="first-name" name="first-name" placeholder="Richelle" />
+      </div>
+      <div class="field">
+        <label for="last-name">Last name</label>
+        <input class="input" type="text" id="last-name" name="last-name" placeholder="Calhoun" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="input" type="password" id="password" name="password" placeholder="••••••••" />
+        <p class="hint">At least 8 characters.</p>
+      </div>
+      <a class="btn btn-block" href="/register/nameservers">Create account</a>
+      <p style="text-align: center; margin-top: 16px;">
+        <a href="/login">Already have an account? Log in</a>
+      </p>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,111 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { customer } from "../data/site";
+---
+
+<Layout title="Settings" chrome="app" active="">
+  <h1 class="page-title">Settings</h1>
+  <p class="page-sub">Your account, plan, and billing.</p>
+
+  <div class="settings-grid">
+    <div class="settings-col">
+      <section class="card" aria-label="Profile">
+        <h2 class="card-title">Profile</h2>
+        <div class="field">
+          <label for="profile-name">Name</label>
+          <input class="input" id="profile-name" type="text" value="Richelle" />
+        </div>
+        <div class="field">
+          <label for="profile-email">Email</label>
+          <input class="input" id="profile-email" type="email" value={customer.email} />
+        </div>
+        <button type="button" class="btn">Save changes</button>
+      </section>
+
+      <section class="card" aria-label="Password">
+        <h2 class="card-title">Password</h2>
+        <div class="field">
+          <label for="password-current">Current password</label>
+          <input
+            class="input"
+            id="password-current"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+          />
+        </div>
+        <div class="field">
+          <label for="password-new">New password</label>
+          <input
+            class="input"
+            id="password-new"
+            type="password"
+            autocomplete="new-password"
+            placeholder="••••••••"
+          />
+        </div>
+        <div class="field">
+          <label for="password-confirm">Confirm new password</label>
+          <input
+            class="input"
+            id="password-confirm"
+            type="password"
+            autocomplete="new-password"
+            placeholder="••••••••"
+          />
+        </div>
+        <button type="button" class="btn">Change password</button>
+      </section>
+    </div>
+
+    <div class="settings-col">
+      <section class="card" aria-label="Plan">
+        <h2 class="card-title">Plan</h2>
+        <p class="plan-line">
+          {customer.plan} — ${customer.planPrice} a month
+        </p>
+        <p class="card-sub">10 sites, 50 GB storage, staging, one-click restore</p>
+        <a class="btn btn-light plan-btn" href="/purchase">Change plan</a>
+      </section>
+
+      <section class="card" aria-label="Billing">
+        <h2 class="card-title">Billing</h2>
+        <p class="billing-line">Visa ending in 4242</p>
+        <p class="card-sub">Expires 08/28</p>
+        <button type="button" class="btn btn-light">Update payment method</button>
+        <p class="note billing-note">Payments are processed by Stripe.</p>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .settings-col {
+    display: grid;
+    gap: 24px;
+  }
+  .settings-grid .card-title {
+    font-size: 20px;
+  }
+  .plan-line,
+  .billing-line {
+    font-weight: 500;
+  }
+  .plan-btn {
+    margin-top: 16px;
+  }
+  .billing-note {
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) {
+    .settings-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

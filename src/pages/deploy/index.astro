@@ -1,0 +1,27 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Deploy" active="deploy" chrome="app">
+  <h1 class="page-title">Deploy</h1>
+  <p class="page-sub">Node.js project</p>
+
+  <div class="card">
+    <div class="empty">
+      <h2 class="page-title">No deployments yet</h2>
+      <p>Deploy your first Node.js project and it will live here.</p>
+      <p>Pick a repo, choose a domain, and launch.</p>
+      <p>Builds usually take a few minutes.</p>
+      <a class="btn" href="/deploy/source">New deployment</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .empty p {
+    margin-bottom: 8px;
+  }
+  .empty p:last-of-type {
+    margin-bottom: 24px;
+  }
+</style>

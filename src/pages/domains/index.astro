@@ -1,0 +1,35 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { customer } from "../../data/site";
+---
+
+<Layout title="Domains" active="domains">
+  <h1 class="page-title">Domains</h1>
+  <p class="page-sub">Domains for {customer.business}</p>
+  <p class="note step-label">1 domain</p>
+
+  <div class="card">
+    <p class="label">Your domains</p>
+    <div class="row-card domain-list">
+      <div class="row">
+        <span class="row-main row-title">{customer.domain}</span>
+        <span class="pill pill-green">Live</span>
+        <span class="chev" aria-hidden="true">&rsaquo;</span>
+      </div>
+    </div>
+    <p class="note domain-note">SSL is on and renews automatically.</p>
+  </div>
+</Layout>
+
+<style>
+  .step-label {
+    margin-top: -16px;
+    margin-bottom: 24px;
+  }
+  .domain-list {
+    margin-top: 16px;
+  }
+  .domain-note {
+    margin-top: 16px;
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { customer } from "../../data/site";
+---
+
+<Layout title="Deploy" active="deploy" chrome="app">
+  <h1 class="page-title">Deploy</h1>
+  <p class="page-sub">Node.js project</p>
+
+  <ol class="steps">
+    <li class="done">1 · Source</li>
+    <li class="done">2 · Build</li>
+    <li class="current">3 · Domain &amp; env</li>
+    <li>4 · Review &amp; launch</li>
+  </ol>
+  <p class="page-sub">Step 3 of 4 · Domain &amp; environment</p>
+
+  <div class="card">
+    <div class="field-row">
+      <div class="field">
+        <label for="subdomain">Subdomain</label>
+        <input class="input" id="subdomain" type="text" value="orders" />
+      </div>
+      <div class="field">
+        <label for="domain">Domain</label>
+        <div class="select-wrap">
+          <select class="input" id="domain">
+            <option selected>{customer.domain}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Live at orders.richellesbookstore.com as soon as you deploy.</p>
+
+    <hr class="divider" />
+
+    <p class="label">Environment variables</p>
+    <dl class="kv env-list">
+      <dt class="mono">NODE_ENV</dt>
+      <dd class="mono">production</dd>
+      <dt class="mono">PORT</dt>
+      <dd class="mono">3000</dd>
+    </dl>
+    <div class="action-row">
+      <button class="btn btn-light" type="button">Add variable</button>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="action-row">
+      <a class="btn" href="/deploy/review">Continue</a>
+      <a class="btn btn-light" href="/deploy/build">Back</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .select-wrap {
+    position: relative;
+  }
+  .select-wrap::after {
+    content: "⌄";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .select-wrap select {
+    padding-right: 36px;
+  }
+  .env-list {
+    margin: 12px 0 16px;
+  }
+</style>

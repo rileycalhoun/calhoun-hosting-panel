@@ -1,0 +1,48 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Deploy" active="deploy" chrome="app">
+  <h1 class="page-title">Deploy</h1>
+  <p class="page-sub">Node.js project</p>
+
+  <ol class="steps">
+    <li class="done">1 · Source</li>
+    <li class="current">2 · Build</li>
+    <li>3 · Domain &amp; env</li>
+    <li>4 · Review &amp; launch</li>
+  </ol>
+  <p class="page-sub">Step 2 of 4 · Build</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="node-version">Node version</label>
+      <input class="input" id="node-version" type="text" value="22 LTS" />
+    </div>
+    <div class="field">
+      <label for="root-dir">Root directory</label>
+      <input class="input" id="root-dir" type="text" value="." />
+    </div>
+    <div class="field">
+      <label for="install-command">Install command</label>
+      <input class="input" id="install-command" type="text" value="npm ci" />
+    </div>
+    <div class="field">
+      <label for="build-command">Build command</label>
+      <input class="input" id="build-command" type="text" value="npm run build" />
+    </div>
+    <div class="field">
+      <label for="start-command">Start command</label>
+      <input class="input" id="start-command" type="text" value="npm start" />
+    </div>
+    <div class="field">
+      <label for="port">Port your app listens on</label>
+      <input class="input" id="port" type="text" value="3000" />
+      <p class="hint">The port your app listens on when it runs.</p>
+    </div>
+    <div class="action-row">
+      <a class="btn" href="/deploy/domain">Continue</a>
+      <a class="btn btn-light" href="/deploy/source">Back</a>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,67 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Menu" active="overview" chrome="app">
+  <h1 class="page-title">Overview</h1>
+  <p class="page-sub">Richelle&rsquo;s Bookstore &mdash; Growth plan</p>
+
+  <div class="card">
+    <div class="label">Your plan</div>
+    <h2 class="card-title" style="margin-top: 8px;">Growth</h2>
+    <p>$10 a month</p>
+    <p class="card-sub" style="margin-top: 8px;">10 sites, 50 GB storage, staging, one-click restore</p>
+  </div>
+
+  <div class="card">
+    <div class="label">Usage</div>
+    <div style="margin-top: 16px;">
+      <div class="meter-row"><span>Storage</span><span>18.4 GB of 50 GB</span></div>
+      <div class="meter"><i style="width: 36.8%;"></i></div>
+      <div class="meter-row"><span>Sites</span><span>4 of 10</span></div>
+      <div class="meter"><i style="width: 40%;"></i></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Invoices</div>
+    <p style="margin-top: 16px;">Next invoice: January 1, 2027 &mdash; $10.00</p>
+    <p class="card-sub" style="margin-top: 8px;">Last invoice: December 1, 2026 &mdash; $10.00, Paid</p>
+    <p style="margin-top: 16px;"><a href="/invoices">View all invoices</a></p>
+  </div>
+
+  <div class="card">
+    <div class="label">Support</div>
+    <p style="margin-top: 16px;">Open a ticket and we will get back to you by email.</p>
+    <p style="margin-top: 16px;"><button class="btn" type="button">New ticket</button></p>
+  </div>
+
+  <div class="scrim">
+    <nav class="drawer" aria-label="Menu">
+      <div class="drawer-head">
+        <span></span>
+        <a class="drawer-close" href="/" aria-label="Close menu">&times;</a>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 16px;">
+        <span class="avatar">R</span>
+        <div>
+          <div style="font-weight: 500;">Richelle&rsquo;s Bookstore</div>
+          <div class="note">Growth plan &middot; $10 a month</div>
+        </div>
+      </div>
+      <hr class="divider" style="margin: 0 0 16px;" />
+      <div class="side-label" style="margin-top: 0;">Client area</div>
+      <a class="drawer-link active" href="/">Overview</a>
+      <a class="drawer-link" href="/services">Services</a>
+      <a class="drawer-link" href="/invoices">Invoices</a>
+      <a class="drawer-link" href="/support">Support</a>
+      <div class="side-label">Control panel</div>
+      <a class="drawer-link" href="/panel">Overview</a>
+      <a class="drawer-link" href="/deploy">Deploy</a>
+      <a class="drawer-link" href="/domains">Domains</a>
+      <hr class="divider" style="margin: 16px 0;" />
+      <a class="drawer-link" href="/settings">Settings</a>
+      <a class="drawer-link" href="/login">Log out</a>
+    </nav>
+  </div>
+</Layout>

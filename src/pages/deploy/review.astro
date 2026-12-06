@@ -1,0 +1,78 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Deploy" active="deploy" chrome="app">
+  <h1 class="page-title">Deploy</h1>
+  <p class="page-sub">Node.js project</p>
+
+  <ol class="steps">
+    <li class="done">1 · Source</li>
+    <li class="done">2 · Build</li>
+    <li class="done">3 · Domain &amp; env</li>
+    <li class="current">4 · Review &amp; launch</li>
+  </ol>
+  <p class="page-sub">Step 4 of 4 · Review &amp; launch</p>
+
+  <div class="card">
+    <p class="label">Review</p>
+    <div class="review-groups">
+      <div class="review-group">
+        <p class="label">Source</p>
+        <p class="review-line">orders-api</p>
+        <p class="review-line mono">github.com/richellesbookstore/orders-api</p>
+        <p class="review-line">Branch main</p>
+      </div>
+      <div class="review-group">
+        <p class="label">Build</p>
+        <p class="review-line">Node 22 LTS</p>
+        <p class="review-line mono">npm ci</p>
+        <p class="review-line mono">npm run build</p>
+        <p class="review-line mono">npm start</p>
+      </div>
+      <div class="review-group">
+        <p class="label">Domain &amp; environment</p>
+        <p class="review-line mono">orders.richellesbookstore.com</p>
+        <p class="review-line mono">NODE_ENV = production</p>
+        <p class="review-line mono">PORT = 3000</p>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="btn" type="button">Deploy</button>
+      <a class="btn btn-light" href="/deploy/domain">Back</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .review-groups {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 16px 0 24px;
+  }
+  .review-group {
+    background: var(--bg);
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .review-group .label {
+    margin-bottom: 12px;
+  }
+  .review-line {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .review-line:first-of-type {
+    margin-top: 0;
+  }
+  @media (max-width: 860px) {
+    .review-groups {
+      grid-template-columns: 1fr;
+    }
+    .review-line {
+      font-size: 14px;
+    }
+  }
+</style>

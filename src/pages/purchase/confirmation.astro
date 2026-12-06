@@ -1,0 +1,59 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Your plan is active" chrome="bare">
+  <div class="confirm-wrap">
+    <div class="card confirm-card">
+      <h1 class="confirm-title">Your plan is active</h1>
+      <p>Growth is now active on Richelle&rsquo;s Bookstore. Your first invoice is $10.00.</p>
+      <p class="card-sub receipt-line">Your receipt is saved in your account.</p>
+      <div class="confirm-actions">
+        <a class="btn" href="/">Go to your account</a>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .confirm-wrap {
+    max-width: 568px;
+    margin: 156px auto 0;
+    padding: 0 20px;
+  }
+  .confirm-card {
+    padding: 40px;
+  }
+  .confirm-title {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 0 0 8px;
+  }
+  .receipt-line {
+    margin-top: 16px;
+  }
+  .confirm-actions {
+    margin-top: 24px;
+    text-align: center;
+  }
+  .confirm-actions .btn {
+    min-width: 280px;
+  }
+  @media (max-width: 860px) {
+    .confirm-wrap {
+      margin-top: 48px;
+    }
+    .confirm-card {
+      padding: 24px;
+    }
+    .confirm-title {
+      font-size: 26px;
+    }
+    .confirm-actions .btn {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { customer } from "../../data/site";
+---
+
+<Layout title="Domains" active="domains">
+  <h1 class="page-title">Domains</h1>
+  <p class="page-sub">Domains for {customer.business}</p>
+  <p class="note step-label">Step 1 of 6 &middot; Empty state</p>
+
+  <div class="card">
+    <h2 class="card-title">No domains yet</h2>
+    <div class="card-body">
+      <p>Point your domain at our nameservers once and we handle the rest.</p>
+      <p class="mono">ns1.calhounhosting.com and ns2.calhounhosting.com</p>
+      <p>DNS, SSL, and renewals are handled for you after that.</p>
+      <p>You can add subdomains later, like orders.{customer.domain}.</p>
+    </div>
+    <div class="flow-nav">
+      <a class="btn" href="/domains/add">Add a domain</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .step-label {
+    margin-top: -16px;
+    margin-bottom: 24px;
+  }
+  .flow-nav {
+    display: flex;
+    align-items: center;
+    margin-top: 32px;
+  }
+</style>

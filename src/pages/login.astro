@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Log in" chrome="bare">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1 class="page-title">Log in</h1>
+      <p class="card-sub">Log in to your account.</p>
+      <div style="height: 24px;"></div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input class="input" type="email" id="email" name="email" placeholder="richelle@richellesbookstore.com" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="input" type="password" id="password" name="password" placeholder="••••••••" />
+      </div>
+      <button class="btn btn-block" type="button">Log in</button>
+      <p style="text-align: center; margin-top: 16px;">
+        <a href="/forgot-password">Forgot your password?</a>
+      </p>
+    </div>
+  </div>
+</Layout>

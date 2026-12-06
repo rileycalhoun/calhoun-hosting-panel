@@ -1,0 +1,8 @@
+services:
+  panel:
+    build: .
+    ports:
+      # Host port 80 is taken by the OpenShip edge (openresty) on this node,
+      # so publish on 3000 and let the edge route to it.
+      - "3000:80"
+    restart: unless-stopped
