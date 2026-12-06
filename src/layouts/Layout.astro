@@ -1,5 +1,6 @@
 ---
 import { customer, navSections } from "../data/site";
+import MobileDrawer from "../components/MobileDrawer.svelte";
 import "../styles/global.css";
 
 interface Props {
@@ -64,7 +65,7 @@ const pageTitle = `${title} — CalhounHosting`;
                   <a class="menu-link" href="/login">Log out</a>
                 </div>
               </div>
-              <a class="burger" href="/drawer" aria-label="Menu"><span></span><span></span><span></span></a>
+              <MobileDrawer active={active} sections={navSections} customer={customer} client:load />
             </div>
           </header>
           <main class="content">

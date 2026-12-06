@@ -1,30 +1,116 @@
 ---
-// Panel 03 — Managed (Figma Desktop 03 — Managed, 1440x900 / Mobile 390x844)
-// Backed up nightly stays for everyone — it is not a tier perk.
+import Layout from "../layouts/Layout.astro";
+import { customer } from "../data/site";
 ---
 
-<section class="panel panel--night" data-theme="light" aria-label="Handled for you">
-  <div class="panel-inner">
-    <p class="kicker rise" d0>Handled for you</p>
-    <h2 class="big-line rise" d1>
-      You bring the site. <span class="accent">We handle the rest.</span>
-    </h2>
-    <ul class="features">
-      <li class="rise" d2>
-        <h3>Secure by default</h3>
-        <p>
-          Every site gets HTTPS and we keep the certificates up to date. Nothing for you to chase
-          or renew.
-        </p>
-      </li>
-      <li class="rise" d3>
-        <h3>Backed up nightly</h3>
-        <p>We copy your site every night. If something breaks, we can put it back.</p>
-      </li>
-      <li class="rise" d4>
-        <h3>Kept up to date</h3>
-        <p>We patch the servers and keep them running. That's our job, not yours.</p>
-      </li>
-    </ul>
+<Layout title="Support" chrome="app" active="support">
+  <h1 class="page-title">Support</h1>
+  <p class="page-sub">Tickets for {customer.business}</p>
+
+  <div class="support-grid">
+    <section class="card">
+      <span class="label">Your tickets</span>
+      <div class="ticket-list">
+        <div class="row-card ticket-row">
+          <div class="row-sub ticket-num">#482</div>
+          <div class="row-title ticket-subj">Contact form stopped sending mail</div>
+          <span class="pill pill-green ticket-pill">Open</span>
+          <span class="chev ticket-chev">›</span>
+        </div>
+
+        <div class="row-card ticket-row">
+          <div class="row-sub ticket-num">#471</div>
+          <div class="row-title ticket-subj">Add a second mailbox</div>
+          <span class="pill pill-grey ticket-pill">Closed</span>
+          <span class="chev ticket-chev">›</span>
+        </div>
+
+        <div class="row-card ticket-row">
+          <div class="row-sub ticket-num">#455</div>
+          <div class="row-title ticket-subj">Staging site not updating</div>
+          <span class="pill pill-grey ticket-pill">Closed</span>
+          <span class="chev ticket-chev">›</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="label">New ticket</span>
+      <div class="field">
+        <label for="ticket-subject">Subject</label>
+        <input
+          class="input"
+          id="ticket-subject"
+          type="text"
+          placeholder="What is wrong?"
+        />
+      </div>
+      <div class="field">
+        <label for="ticket-message">Message</label>
+        <textarea
+          class="input"
+          id="ticket-message"
+          placeholder="Tell us what happened and what you expected to happen."
+        ></textarea>
+      </div>
+      <button type="button" class="btn">Send ticket</button>
+    </section>
   </div>
-</section>
+</Layout>
+
+<style>
+  .support-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .support-grid .card + .card {
+    margin-top: 0;
+  }
+  .support-grid .label {
+    display: block;
+    margin-bottom: 12px;
+  }
+  .ticket-list {
+    display: grid;
+    gap: 12px;
+  }
+  .ticket-list .row-card + .row-card {
+    margin-top: 0;
+  }
+  .ticket-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 24px;
+    grid-template-areas:
+      "num num num"
+      "subj pill chev";
+    column-gap: 12px;
+    row-gap: 2px;
+    padding: 16px 20px;
+    align-items: center;
+  }
+  .ticket-num {
+    grid-area: num;
+  }
+  .ticket-subj {
+    grid-area: subj;
+  }
+  .ticket-pill {
+    grid-area: pill;
+    align-self: center;
+  }
+  .ticket-chev {
+    grid-area: chev;
+    align-self: center;
+  }
+  @media (max-width: 860px) {
+    .support-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .ticket-row {
+      padding: 14px 16px;
+    }
+  }
+</style>
