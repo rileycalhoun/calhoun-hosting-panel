@@ -1,5 +1,6 @@
 export const customer = {
   name: "Richelle Calhoun",
+  username: "richelle-calhoun",
   business: "Richelle's Bookstore",
   domain: "richellesbookstore.com",
   email: "richelle@richellesbookstore.com",
