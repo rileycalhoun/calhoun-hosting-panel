@@ -20,9 +20,9 @@ richellesbookstore.com.
 ## Status — front-end only
 
 This is a static front end. Nothing is wired up: buttons and forms do not
-submit, the drawer and account menu are static open-state pages, the deploy
-log is a static block. No backend, no real auth, no live Stripe charges.
-All plans, invoices, and usage numbers are fictional example data.
+submit, the drawer is a static open-state page, the deploy log is a static block. No backend, no real auth, no live Stripe charges.
+All plans, invoices, and usage numbers are fictional example data. The account
+menu in the top bar is a CSS-only toggle (checkbox hack) — no JavaScript.
 
 ## Plans
 

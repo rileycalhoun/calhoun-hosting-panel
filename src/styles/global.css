@@ -126,6 +126,16 @@ button { font-family: inherit; cursor: default; }
 .topbar-left { display: flex; align-items: center; gap: 16px; }
 .topbar-right { display: flex; align-items: center; gap: 12px; }
 
+.account-wrap { position: relative; display: flex; align-items: center; }
+/* Visually hidden but still toggleable via its <label>; keeps the menu
+   working with zero JavaScript. */
+.account-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.account-toggle:focus-visible ~ .account { outline: 2px solid var(--green); outline-offset: 2px; }
+/* Full-screen tap target that closes the menu when tapped outside it. */
+.menu-scrim { display: none; position: fixed; inset: 0; z-index: 25; cursor: default; }
+.account-toggle:checked ~ .menu-scrim { display: block; }
+.account-toggle:checked ~ .menu-pop { display: block; }
+
 .account {
   display: inline-flex;
   align-items: center;
@@ -133,6 +143,7 @@ button { font-family: inherit; cursor: default; }
   color: var(--ink);
   padding: 6px 8px;
   border-radius: 8px;
+  cursor: pointer;
 }
 .account:hover { text-decoration: none; background: #f3eddc; }
 .account-name { font-size: 15px; font-weight: 500; }
@@ -337,7 +348,7 @@ textarea.input { min-height: 120px; resize: vertical; }
 .plan-features li { padding: 6px 0; border-top: 1px solid var(--line-soft); }
 .plan-features li:first-child { border-top: 0; }
 
-/* ---------- Drawer / account menu (static open-state pages) ---------- */
+/* ---------- Drawer (static open-state page) / account menu ---------- */
 .scrim {
   position: fixed; inset: 0;
   background: rgba(23, 19, 12, 0.45);
@@ -359,8 +370,11 @@ textarea.input { min-height: 120px; resize: vertical; }
 .drawer-link:hover { text-decoration: none; background: #f3eddc; }
 .drawer-link.active { color: var(--green); }
 
+/* Account menu: hidden until the checkbox in the topbar is checked, so
+   tapping the profile icon toggles it open and closed (touch and mouse). */
 .menu-pop {
-  position: absolute; top: 64px; right: 24px;
+  display: none;
+  position: absolute; top: calc(100% + 10px); right: 0;
   width: 280px;
   background: var(--card);
   border: 1px solid var(--line);

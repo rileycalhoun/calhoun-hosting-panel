@@ -43,11 +43,27 @@ const pageTitle = `${title} — CalhounHosting`;
               <a class="wordmark" href="/">CalhounHosting</a>
             </div>
             <div class="topbar-right">
-              <a class="account" href="/account-menu">
-                <span class="avatar">R</span>
-                <span class="account-name">{customer.business}</span>
-                <span class="account-chev">⌄</span>
-              </a>
+              <div class="account-wrap">
+                <input type="checkbox" id="account-menu-toggle" class="account-toggle" />
+                <label class="account" for="account-menu-toggle">
+                  <span class="avatar">R</span>
+                  <span class="account-name">{customer.business}</span>
+                  <span class="account-chev">⌄</span>
+                </label>
+                <label class="menu-scrim" for="account-menu-toggle" aria-hidden="true"></label>
+                <div class="menu-pop">
+                  <div class="menu-head">
+                    <span class="avatar">R</span>
+                    <div>
+                      <div style="font-weight: 500;">{customer.business}</div>
+                      <div class="note" style="word-break: break-all;">{customer.username}</div>
+                    </div>
+                  </div>
+                  <a class="menu-link" href="/settings">Settings</a>
+                  <div style="border-top: 1px solid var(--line-soft); margin: 4px 0;"></div>
+                  <a class="menu-link" href="/login">Log out</a>
+                </div>
+              </div>
               <a class="burger" href="/drawer" aria-label="Menu"><span></span><span></span><span></span></a>
             </div>
           </header>
